@@ -20,7 +20,7 @@ def group_movie_ratings(reviews):
         
         grouped[movie].append(rating)
 
-        return grouped
+    return grouped
     
 def compute_average_rating(grouped):
     avg_ratings = {}
@@ -53,13 +53,17 @@ def get_best_per_user(reviews):
     user_favs={user:data["movie"] for user,data in best_per_user.items()}
     return user_favs
     
-def main():
+if __name__ == "__main__":
     grouped = group_movie_ratings(reviews)
-    avg_ratings = compute_average_ratings(grouped)
+    avg_ratings = compute_average_rating(grouped)
     top_movie = find_top_movie(avg_ratings)
     must_watch = get_must_watch(avg_ratings)
-    user_favs = get_user_favourites(reviews)
-
+    user_favs = get_best_per_user(reviews)
+    print(grouped)
+    print(avg_ratings)
+    print(top_movie)
+    print(must_watch)
+    print(user_favs)
 
 
 
